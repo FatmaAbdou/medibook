@@ -50,24 +50,22 @@ class _BookingScreenState extends State<BookingScreen> {
   }
 
   Future<void> selectTime() async {
-  final time = await showTimePicker(
-    context: context,
-    initialTime: TimeOfDay.now(),
-    builder: (context, child) {
-      return Transform.scale(
+    final time = await showTimePicker(
+      context: context,
+      initialTime: TimeOfDay.now(),
+      builder: (context, child) => Transform.scale(
         scale: 0.85,
         child: child!,
-      );
-    },
-  );
+      ),
+    );
 
-  if (time == null) return;
+    if (time == null) return;
 
-  final hour = time.hour.toString().padLeft(2, '0');
-  final minute = time.minute.toString().padLeft(2, '0');
+    final hour = time.hour.toString().padLeft(2, '0');
+    final minute = time.minute.toString().padLeft(2, '0');
 
-  timeController.text = '$hour:$minute';
-}
+    timeController.text = '$hour:$minute';
+  }
 
   Future<void> saveBooking() async {
     if (!formKey.currentState!.validate()) return;
@@ -101,7 +99,7 @@ class _BookingScreenState extends State<BookingScreen> {
           builder: (_) => const AppointmentsScreen(),
         ),
       );
-    } catch (e) {
+    } catch (_) {
       if (!mounted) return;
 
       ScaffoldMessenger.of(context).showSnackBar(
@@ -127,8 +125,6 @@ class _BookingScreenState extends State<BookingScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final teal = Theme.of(context).colorScheme.primary;
-
     return Scaffold(
       appBar: AppBar(
         title: const Text('Booking'),
@@ -166,9 +162,7 @@ class _BookingScreenState extends State<BookingScreen> {
                   ),
                 ),
               ),
-
               const SizedBox(height: 24),
-
               TextFormField(
                 key: K.patientName,
                 controller: patientNameController,
@@ -178,9 +172,7 @@ class _BookingScreenState extends State<BookingScreen> {
                 ),
                 validator: validatePatientName,
               ),
-
               const SizedBox(height: 16),
-
               TextFormField(
                 key: K.phone,
                 controller: phoneController,
@@ -191,9 +183,7 @@ class _BookingScreenState extends State<BookingScreen> {
                 ),
                 validator: validatePhone,
               ),
-
               const SizedBox(height: 16),
-
               TextFormField(
                 key: K.date,
                 controller: dateController,
@@ -206,9 +196,7 @@ class _BookingScreenState extends State<BookingScreen> {
                 ),
                 validator: validateDate,
               ),
-
               const SizedBox(height: 16),
-
               TextFormField(
                 key: K.time,
                 controller: timeController,
@@ -221,9 +209,7 @@ class _BookingScreenState extends State<BookingScreen> {
                 ),
                 validator: validateTime,
               ),
-
               const SizedBox(height: 24),
-
               SizedBox(
                 height: 48,
                 child: ElevatedButton(

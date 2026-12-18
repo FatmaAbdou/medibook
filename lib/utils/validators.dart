@@ -3,7 +3,7 @@ import '../variant.dart';
 
 String? validatePatientName(String? v) {
   if (v == null || v.trim().isEmpty) {
-    return 'Please enter patient name';
+    return 'Enter the patient name';
   }
   return null;
 }
@@ -12,7 +12,7 @@ String? validatePhone(String? v) {
   final phone = v?.trim() ?? '';
 
   if (phone.isEmpty) {
-    return 'Phone number is required';
+    return 'Enter a phone number';
   }
   if (!RegExp(r'^[0-9]+$').hasMatch(phone)) {
     return 'Phone number must contain digits only';
@@ -27,9 +27,9 @@ String? validatePhone(String? v) {
 }
 
 String? validateDate(String? v) {
-  return v == null || v.isEmpty ? 'Please select a date' : null;
+  return v == null || v.isEmpty ? 'Choose a date' : null;
 }
 
 String? validateTime(String? v) {
-  return v == null || v.isEmpty ? 'Please select a time' : null;
+  return v == null || v.isEmpty ? 'Choose a time' : null;
 }
