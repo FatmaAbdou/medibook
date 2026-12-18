@@ -1,4 +1,6 @@
 
+// I, FatmaALZahraa Mohamed Abdou (22P0195), did this exam alone, without help from other students, 
+// and used AI only as allowed in section 8.1 and declared in my AI chat history. 
 import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
 

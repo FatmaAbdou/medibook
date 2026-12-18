@@ -4,7 +4,7 @@ import 'package:sqflite/sqflite.dart';
 import '../contract/services.dart';
 import '../models/appointment.dart';
 import '../variant.dart';
-
+import 'package:path/path.dart';
 class SqfliteAppointmentStore implements AppointmentStore {
   final DatabaseFactory? _factory;
   final String? _path;
@@ -17,41 +17,44 @@ class SqfliteAppointmentStore implements AppointmentStore {
 
   //opens the database and creates the table if it doesn't exist.
   Future<Database> get database async {
-    if (_db != null) {
-      return _db!;
-    }
-
-    final databasesPath = await getDatabasesPath();
-    final dbPath = _path ?? '$databasesPath/medibook.db';
-
-    _db = await (_factory ?? databaseFactory).openDatabase(
-      dbPath,
-      options: OpenDatabaseOptions(
-        version: 1,
-        onCreate: (db, version) async {
-          await db.execute('''
-            CREATE TABLE appointments (
-              id INTEGER PRIMARY KEY AUTOINCREMENT,
-              doctorId INTEGER,
-              doctorName TEXT,
-              patientName TEXT,
-              phone TEXT,
-              date TEXT,
-              time TEXT,
-              userEmail TEXT
-            )
-          ''');
-        },
-      ),
-    );
-
+  if (_db != null) {
     return _db!;
   }
+
+  final factory = _factory ?? databaseFactory;
+
+  final databasesPath = await factory.getDatabasesPath();
+  final dbPath = _path ?? join(databasesPath, 'medibook.db');
+
+  _db = await factory.openDatabase(
+    dbPath,
+    options: OpenDatabaseOptions(
+      version: 1,
+      onCreate: (db, version) async {
+        await db.execute('''
+          CREATE TABLE appointments (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            doctorId INTEGER,
+            doctorName TEXT,
+            patientName TEXT,
+            phone TEXT,
+            date TEXT,
+            time TEXT,
+            userEmail TEXT
+          )
+        ''');
+      },
+    ),
+  );
+
+  return _db!;
+}
 
   @override
   Future<int> insert(Appointment appointment) async {
     final db = await database;
-    return db.insert('appointments', appointment.toMap());
+    final values = appointment.toMap()..remove('id');
+    return db.insert('appointments', values);
   }
 
   @override
